@@ -1,0 +1,83 @@
++ set -euo pipefail
++ LOCATION=canadacentral
+++ openssl rand -hex 3
++ SUFFIX=bad994
++ RG=rg-lakehouse-bad994
++ LAKE=stlakebad994
++ SQL_SERVER=sql-lakehouse-bad994
++ SQL_DB=lakehouse
++ SQL_USER=lhadmin
+++ openssl rand -hex 12
++ SQL_PASSWORD=812d46a212a9c2074685cd7dAa1
++ KV=kv-lakehouse-bad994
++ ADF=adf-lakehouse-bad994
++ DBX=dbw-lakehouse-bad994
+++ curl -s https://api.ipify.org
++ MY_IP=99.247.133.6
++ az group create -n rg-lakehouse-bad994 -l canadacentral --tags project=azure-lakehouse -o none
++ az storage account create -n stlakebad994 -g rg-lakehouse-bad994 -l canadacentral --sku Standard_LRS --kind StorageV2 --hns true --min-tls-version TLS1_2 -o none
++ for c in landing bronze silver gold quarantine
++ az storage fs create -n landing --account-name stlakebad994 --auth-mode key -o none
+WARNING: 
+There are no credentials provided in your command and environment, we will query for account key for your storage account.
+It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
+
+You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
+For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
+
+In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
++ for c in landing bronze silver gold quarantine
++ az storage fs create -n bronze --account-name stlakebad994 --auth-mode key -o none
+WARNING: 
+There are no credentials provided in your command and environment, we will query for account key for your storage account.
+It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
+
+You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
+For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
+
+In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
++ for c in landing bronze silver gold quarantine
++ az storage fs create -n silver --account-name stlakebad994 --auth-mode key -o none
+WARNING: 
+There are no credentials provided in your command and environment, we will query for account key for your storage account.
+It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
+
+You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
+For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
+
+In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
++ for c in landing bronze silver gold quarantine
++ az storage fs create -n gold --account-name stlakebad994 --auth-mode key -o none
+WARNING: 
+There are no credentials provided in your command and environment, we will query for account key for your storage account.
+It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
+
+You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
+For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
+
+In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
++ for c in landing bronze silver gold quarantine
++ az storage fs create -n quarantine --account-name stlakebad994 --auth-mode key -o none
+WARNING: 
+There are no credentials provided in your command and environment, we will query for account key for your storage account.
+It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
+
+You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
+For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
+
+In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
+++ az storage account show -n stlakebad994 -g rg-lakehouse-bad994 --query id -o tsv
++ LAKE_ID=/subscriptions/11049b7b-5928-4b52-bdc9-2f87cc93fbe2/resourceGroups/rg-lakehouse-bad994/providers/Microsoft.Storage/storageAccounts/stlakebad994
++ az sql server create -n sql-lakehouse-bad994 -g rg-lakehouse-bad994 -l canadacentral --admin-user lhadmin --admin-password 812d46a212a9c2074685cd7dAa1 -o none
++ az sql server firewall-rule create -g rg-lakehouse-bad994 -s sql-lakehouse-bad994 -n allow-azure-services --start-ip-address 0.0.0.0 --end-ip-address 0.0.0.0 -o none
++ az sql server firewall-rule create -g rg-lakehouse-bad994 -s sql-lakehouse-bad994 -n my-ip --start-ip-address 99.247.133.6 --end-ip-address 99.247.133.6 -o none
++ az sql db create -g rg-lakehouse-bad994 -s sql-lakehouse-bad994 -n lakehouse --edition GeneralPurpose --family Gen5 --capacity 1 --compute-model Serverless --auto-pause-delay 60 --min-capacity 0.5 --max-size 2GB -o none
++ az keyvault create -n kv-lakehouse-bad994 -g rg-lakehouse-bad994 -l canadacentral --enable-rbac-authorization true -o none
+++ az keyvault show -n kv-lakehouse-bad994 --query id -o tsv
++ KV_ID=/subscriptions/11049b7b-5928-4b52-bdc9-2f87cc93fbe2/resourceGroups/rg-lakehouse-bad994/providers/Microsoft.KeyVault/vaults/kv-lakehouse-bad994
+++ az ad signed-in-user show --query id -o tsv
++ ME=cbf85878-4416-4ea3-b182-cce4da5d9a1c
++ az role assignment create --assignee-object-id cbf85878-4416-4ea3-b182-cce4da5d9a1c --assignee-principal-type User --role 'Key Vault Secrets Officer' --scope /subscriptions/11049b7b-5928-4b52-bdc9-2f87cc93fbe2/resourceGroups/rg-lakehouse-bad994/providers/Microsoft.KeyVault/vaults/kv-lakehouse-bad994 -o none
+ERROR: (MissingSubscription) The request did not have a subscription or a valid tenant level resource provider.
+Code: MissingSubscription
+Message: The request did not have a subscription or a valid tenant level resource provider.
