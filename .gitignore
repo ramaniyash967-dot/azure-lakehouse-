@@ -1,5 +1,5 @@
 .venv/
 __pycache__/
 data/
-.env*.log
+*.log
 .env
